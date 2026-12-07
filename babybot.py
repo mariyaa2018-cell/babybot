@@ -1,5 +1,6 @@
 import asyncio
 import logging
+import os
 import random
 import secrets
 import sqlite3
@@ -22,7 +23,13 @@ from aiogram.types import (
 # =====================================================
 # 1. СЮДА ВСТАВЬ ТОКЕН ОТ @BotFather (между кавычек)
 # =====================================================
-TOKEN = "9095516989:AAHUU0F15fAD2eQz6dTVboje9cfulRv3G5g"
+TOKEN = (
+    os.environ.get("BOT_TOKEN")
+    or os.environ.get("TELEGRAM_BOT_TOKEN")
+    or os.environ.get("TELEGRAM_TOKEN")
+    or os.environ.get("TOKEN")
+    or "ВСТАВЬ_СЮДА_ТОКЕН"
+)
 
 # =====================================================
 # 2. НАСТРОЙКИ ВРЕМЕНИ
